@@ -42,7 +42,9 @@
 
 <Seo title={SITE.name} description={SITE.defaultDescription} path="/" suffix={false} {jsonLd} />
 
-<div class="mx-auto w-full max-w-5xl px-4 py-8">
+<div
+	class="mx-auto flex min-h-[calc(100svh-2.25rem)] w-full max-w-5xl flex-col justify-center px-4 py-8"
+>
 	<div class="space-y-2 text-center">
 		<h1 class="text-4xl font-bold tracking-tight">Luna Stellaria</h1>
 		<p class="text-muted-foreground">
