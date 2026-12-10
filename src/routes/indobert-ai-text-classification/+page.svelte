@@ -112,20 +112,20 @@
 		<Card.Header class="space-y-4">
 			<Card.Title><h1 class="contents">IndoBERT AI Text Classification</h1></Card.Title>
 
-			<Card.Description>Adalah alat deteksi teks generatif AI berbahasa Indonesia</Card.Description>
+			<Card.Description>Detect Indonesian AI-generated text with IndoBERT.</Card.Description>
 		</Card.Header>
 
 		<Card.Content>
 			<form onsubmit={handleSubmit} class="grid w-full gap-2">
 				<Textarea
 					name="text"
-					placeholder="Masukkan teks yang ingin diperiksa..."
+					placeholder="Paste the text you want to check..."
 					rows={8}
 					bind:value={text}
 				/>
 
 				<Button type="submit" disabled={loading}>
-					{loading ? 'Mendeteksi…' : 'Deteksi Teks'}
+					{loading ? 'Detecting…' : 'Detect Text'}
 				</Button>
 
 				<Turnstile onverify={(token) => (turnstileToken = token)} {resetSignal} />
@@ -139,7 +139,7 @@
 		</Card.Content>
 
 		<Card.Footer class="block">
-			<p class="mb-3 font-semibold">Hasil Deteksi</p>
+			<p class="mb-3 font-semibold">Detection results</p>
 
 			{#if predictions}
 				{@const results = predictions}
@@ -162,7 +162,7 @@
 					{/each}
 				</div>
 			{:else}
-				<p class="text-sm text-muted-foreground">Hasil deteksi akan ditampilkan di sini.</p>
+				<p class="text-sm text-muted-foreground">Detection results will appear here.</p>
 			{/if}
 		</Card.Footer>
 	</Card.Root>

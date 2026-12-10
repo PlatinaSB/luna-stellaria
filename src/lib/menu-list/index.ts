@@ -16,7 +16,7 @@ export const toolGroups: ToolGroup[] = [
 			{
 				title: 'IndoBERT AI Text Classification',
 				href: '/indobert-ai-text-classification',
-				description: 'Adalah alat deteksi teks generatif AI berbahasa Indonesia'
+				description: 'Detect Indonesian AI-generated text with IndoBERT'
 			}
 		]
 	},

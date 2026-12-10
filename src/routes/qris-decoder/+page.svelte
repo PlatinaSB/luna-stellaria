@@ -70,7 +70,7 @@
 
 		<CardContent class="space-y-6">
 			<div class="space-y-2">
-				<Label for="payload" class="text-sm font-medium">Masukkan kode hasil scan QR</Label>
+				<Label for="payload" class="text-sm font-medium">Paste the scanned QR code</Label>
 
 				<Textarea
 					id="payload"

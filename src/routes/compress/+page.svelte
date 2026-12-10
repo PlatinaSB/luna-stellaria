@@ -279,7 +279,7 @@
 		<Card.Footer>
 			{#if results.length > 0}
 				<div class="mt-4 w-full space-y-3">
-					<p>Hasil Kompresi:</p>
+					<p>Compression results:</p>
 
 					<div class="grid grid-cols-2 gap-3">
 						{#each results as img (img.name)}

@@ -83,7 +83,7 @@
 
 		<CardContent class="space-y-6">
 			<div class="space-y-2">
-				<Label for="payload" class="text-sm font-medium">TL V fields (JSON)</Label>
+				<Label for="payload" class="text-sm font-medium">TLV fields (JSON)</Label>
 
 				<Textarea
 					id="payload"
