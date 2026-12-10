@@ -20,11 +20,21 @@ export const imageTools: Tool[] = [
 	}
 ];
 
-export const cardTools: Tool[] = [
+export const miscTools: Tool[] = [
 	{
 		title: '24 Card Game',
 		href: '/24cardgame',
 		description: 'solve 24 card puzzles'
+	},
+	{
+		title: 'QRIS Decoder',
+		href: '/QRIS-Decoder',
+		description: 'QRIS or EMV QR Code Decoder'
+	},
+	{
+		title: 'QRIS Encoder',
+		href: '/QRIS-Encoder',
+		description: 'QRIS or EMV QR Code Encoder'
 	}
 ];
 

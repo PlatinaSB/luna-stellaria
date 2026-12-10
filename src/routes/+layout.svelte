@@ -27,7 +27,7 @@
 		await goto(resolve('/login'));
 	}
 
-	import { imageTools, cardTools, aiTools } from '$lib/menu-list/index.js';
+	import { imageTools, miscTools, aiTools } from '$lib/menu-list/index.js';
 	import type { Pathname } from '$app/types';
 
 	type ListItemProps = HTMLAttributes<HTMLAnchorElement> & {
@@ -93,11 +93,11 @@
 			<NavigationMenu.Trigger>AI Tools</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="grid w-75 gap-4 p-2">
-					{#each aiTools as cardTool, i (i)}
+					{#each aiTools as aiTool, i (i)}
 						{@render ListItem({
-							href: cardTool.href,
-							title: cardTool.title,
-							content: cardTool.description
+							href: aiTool.href,
+							title: aiTool.title,
+							content: aiTool.description
 						})}
 					{/each}
 				</ul>
@@ -120,14 +120,14 @@
 		</NavigationMenu.Item>
 
 		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>Playing Card</NavigationMenu.Trigger>
+			<NavigationMenu.Trigger>Misc Tools</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="grid w-75 gap-4 p-2">
-					{#each cardTools as cardTool, i (i)}
+					{#each miscTools as miscTool, i (i)}
 						{@render ListItem({
-							href: cardTool.href,
-							title: cardTool.title,
-							content: cardTool.description
+							href: miscTool.href,
+							title: miscTool.title,
+							content: miscTool.description
 						})}
 					{/each}
 				</ul>

@@ -60,7 +60,7 @@ endpoint live in the companion API project, [`luna-stellaria-api`](../luna-stell
   - `description` (defaults to `SITE.defaultDescription`), `path` (canonical path), `image`, `type`, `noindex`
   - `jsonLd?: Record<string, unknown> | Record<string, unknown>[]` — emitted as `application/ld+json`
 - `src/routes/sitemap.xml/+server.ts` — prerendered sitemap built from `publicTools` plus the home page; a tool is included automatically once registered there.
-- `src/lib/menu-list/index.ts` — navigation groups (`imageTools`, `cardTools`, `aiTools`), used by the header/nav in `src/routes/+layout.svelte`.
+- `src/lib/menu-list/index.ts` — navigation groups (`imageTools`, `miscTools`, `aiTools`), used by the header/nav in `src/routes/+layout.svelte`.
 - `src/routes/+layout.server.ts` — enforces the host redirect (canonical `luna-stellaria.com`;
   `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`, preserving path + query;
   localhost and `*.luna-stellaria.com` are allowed through) and forwards the `jwt` cookie to the API's

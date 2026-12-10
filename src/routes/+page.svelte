@@ -4,7 +4,7 @@
 	import { SITE, absoluteUrl, publicTools } from '$lib/seo.js';
 
 	import { resolve } from '$app/paths';
-	import { imageTools, cardTools, aiTools } from '$lib/menu-list/index.js';
+	import { imageTools, miscTools, aiTools } from '$lib/menu-list/index.js';
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -87,9 +87,9 @@
 					</div>
 
 					<div class="space-y-2">
-						<h2 class="text-lg font-semibold">Playing Card</h2>
+						<h2 class="text-lg font-semibold">Miscellaneous Tools</h2>
 						<div class="grid gap-2">
-							{#each cardTools as tool (tool.title)}
+							{#each miscTools as tool (tool.title)}
 								<a
 									href={resolve(tool.href)}
 									class="block rounded-md border p-3 text-left transition hover:bg-muted"

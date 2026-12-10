@@ -55,7 +55,7 @@ wrangler.jsonc                  Worker config (domain route, static assets)
 ## Adding a New Tool
 
 1. Create `src/routes/<slug>/+page.svelte` with the tool UI and a `<Seo>` component.
-2. Add the tool to `imageTools` / `cardTools` / `aiTools` in `src/lib/menu-list/index.ts` (navigation).
+2. Add the tool to `imageTools` / `miscTools` / `aiTools` in `src/lib/menu-list/index.ts` (navigation).
 3. Add it to `publicTools` in `src/lib/seo.ts` (sitemap/listing metadata).
 4. It is client-side first; call the API (`apiBaseUrl()`) for anything that needs server secrets, the database, or auth.
 
