@@ -59,14 +59,14 @@
 
 	<Card.Root class="mt-6">
 		<Card.Header class="pb-3">
-			<Card.Title>My Tools</Card.Title>
+			<Card.Title class="text-center">My Tools</Card.Title>
 		</Card.Header>
 
 		<Card.Content>
 			<div class="grid gap-6 text-left md:grid-cols-3">
 				{#each toolGroups as group (group.title)}
 					<section>
-						<h2 class="mb-2 text-lg font-semibold">{group.title}</h2>
+						<h2 class="mb-2 text-center text-lg font-semibold">{group.title}</h2>
 						<div class="grid gap-2">
 							{#each group.tools as tool (tool.title)}
 								<a
