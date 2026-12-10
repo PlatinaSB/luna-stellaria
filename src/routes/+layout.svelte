@@ -27,7 +27,7 @@
 		await goto(resolve('/login'));
 	}
 
-	import { imageTools, miscTools, aiTools } from '$lib/menu-list/index.js';
+	import { toolGroups } from '$lib/menu-list/index.js';
 	import type { Pathname } from '$app/types';
 
 	type ListItemProps = HTMLAttributes<HTMLAnchorElement> & {
@@ -90,50 +90,27 @@
 					{/snippet}
 				</NavigationMenu.Link>
 			</NavigationMenu.Item>
-			<NavigationMenu.Item>
-				<NavigationMenu.Trigger>AI Tools</NavigationMenu.Trigger>
-				<NavigationMenu.Content>
-					<ul class="grid w-75 gap-4 p-2">
-						{#each aiTools as aiTool, i (i)}
-							{@render ListItem({
-								href: aiTool.href,
-								title: aiTool.title,
-								content: aiTool.description
-							})}
-						{/each}
-					</ul>
-				</NavigationMenu.Content>
-			</NavigationMenu.Item>
-
-			<NavigationMenu.Item>
-				<NavigationMenu.Trigger>Image Tools</NavigationMenu.Trigger>
-				<NavigationMenu.Content>
-					<ul class="grid w-75 gap-2 p-2 sm:w-100 md:w-125 md:grid-cols-2 lg:w-150">
-						{#each imageTools as imageTool, i (i)}
-							{@render ListItem({
-								href: imageTool.href,
-								title: imageTool.title,
-								content: imageTool.description
-							})}
-						{/each}
-					</ul>
-				</NavigationMenu.Content>
-			</NavigationMenu.Item>
-
-			<NavigationMenu.Item>
-				<NavigationMenu.Trigger>Misc Tools</NavigationMenu.Trigger>
-				<NavigationMenu.Content>
-					<ul class="grid w-75 gap-4 p-2">
-						{#each miscTools as miscTool, i (i)}
-							{@render ListItem({
-								href: miscTool.href,
-								title: miscTool.title,
-								content: miscTool.description
-							})}
-						{/each}
-					</ul>
-				</NavigationMenu.Content>
-			</NavigationMenu.Item>
+			{#each toolGroups as group (group.title)}
+				<NavigationMenu.Item>
+					<NavigationMenu.Trigger>{group.title}</NavigationMenu.Trigger>
+					<NavigationMenu.Content>
+						<ul
+							class={cn(
+								'grid w-75 gap-2 p-2',
+								group.wide && 'sm:w-100 md:w-125 md:grid-cols-2 lg:w-150'
+							)}
+						>
+							{#each group.tools as tool (tool.title)}
+								{@render ListItem({
+									href: tool.href,
+									title: tool.title,
+									content: tool.description
+								})}
+							{/each}
+						</ul>
+					</NavigationMenu.Content>
+				</NavigationMenu.Item>
+			{/each}
 			<NavigationMenu.Item>
 				<Button onclick={toggleMode} variant="outline" size="icon">
 					<SunIcon

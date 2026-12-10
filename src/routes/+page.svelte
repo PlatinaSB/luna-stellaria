@@ -4,13 +4,7 @@
 	import { SITE, absoluteUrl, publicTools } from '$lib/seo.js';
 
 	import { resolve } from '$app/paths';
-	import { imageTools, miscTools, aiTools } from '$lib/menu-list/index.js';
-
-	const toolGroups = [
-		{ title: 'AI Tools', tools: aiTools },
-		{ title: 'Image Tools', tools: imageTools },
-		{ title: 'Miscellaneous Tools', tools: miscTools }
-	];
+	import { toolGroups } from '$lib/menu-list/index.js';
 
 	const jsonLd = {
 		'@context': 'https://schema.org',

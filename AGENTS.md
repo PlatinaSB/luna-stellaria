@@ -64,7 +64,7 @@ endpoint live in the companion API project, [`luna-stellaria-api`](../luna-stell
   - `jsonLd?: Record<string, unknown> | Record<string, unknown>[]` — emitted as `application/ld+json`
 - `src/routes/sitemap.xml/+server.ts` — prerendered sitemap built from `publicTools` plus the home page; a tool is included automatically once registered there.
 - `static/robots.txt` — allows crawling (noindex pages rely on their meta tag) and points at the sitemap.
-- `src/lib/menu-list/index.ts` — navigation groups (`imageTools`, `miscTools`, `aiTools`), used by the header/nav in `src/routes/+layout.svelte`.
+- `src/lib/menu-list/index.ts` — `toolGroups` (`AI Tools`, `Image Tools`, `Miscellaneous Tools`), shared by the header nav in `src/routes/+layout.svelte` and the home page.
 - `src/routes/+layout.server.ts` — enforces the host redirect (canonical `luna-stellaria.com`;
   `www.luna-stellaria.com` gets `308`, `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`,
   preserving path + query; localhost and `*.luna-stellaria.com` preview hosts are allowed through) and forwards the `jwt` cookie to the API's
@@ -95,7 +95,7 @@ There is no server-side auth code here — it all lives in the API. From the fro
 ## Adding a new tool
 
 1. Create `src/routes/<slug>/+page.svelte` with the UI and a `<Seo>` component. Use a lowercase slug; routes are case-sensitive and the canonical comes from the path.
-2. Register it in `src/lib/menu-list/index.ts` (appropriate group).
+2. Register it in the matching `toolGroups` entry in `src/lib/menu-list/index.ts` (shared by the header and home page).
 3. Add it to `publicTools` in `src/lib/seo.ts` (this feeds the sitemap and public listing). Set `noindex` instead if the page should not be indexed.
 4. Call the API via `apiBaseUrl()` if the tool needs secrets, the database, or auth.
 
