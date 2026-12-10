@@ -62,8 +62,8 @@ endpoint live in the companion API project, [`luna-stellaria-api`](../luna-stell
 - `src/routes/sitemap.xml/+server.ts` — prerendered sitemap built from `publicTools` plus the home page; a tool is included automatically once registered there.
 - `src/lib/menu-list/index.ts` — navigation groups (`imageTools`, `miscTools`, `aiTools`), used by the header/nav in `src/routes/+layout.svelte`.
 - `src/routes/+layout.server.ts` — enforces the host redirect (canonical `luna-stellaria.com`;
-  `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`, preserving path + query;
-  localhost and `*.luna-stellaria.com` are allowed through) and forwards the `jwt` cookie to the API's
+  `www.luna-stellaria.com` gets `308`, `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`,
+  preserving path + query; localhost and `*.luna-stellaria.com` preview hosts are allowed through) and forwards the `jwt` cookie to the API's
   `GET /auth/me` to expose `user` to the layout. Route anything that might run on a non-canonical host
   through this file — don't bypass it.
 - `src/service-worker/index.ts` — PWA precache service worker.

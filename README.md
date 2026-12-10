@@ -49,8 +49,8 @@ wrangler.jsonc                  Worker config (domain route, static assets)
 - **AI text classification** — the page calls `POST /ai/indobert/classify` on the API, which proxies the hosted Hugging Face endpoint. The API holds the endpoint URL and key.
 - **Auth** — the login/register form pages `fetch` the API directly with `credentials: 'include'`. The API issues the session as an httpOnly `jwt` cookie scoped to `.luna-stellaria.com`, so it is sent on both frontend and API requests. `+layout.server.ts` forwards the cookie to the API's `GET /auth/me` to render auth state; the frontend never verifies the JWT itself.
 - **API base URL** — [`src/lib/api.ts`](src/lib/api.ts) resolves the API origin: `localhost`/`127.0.0.1` → `http://localhost:8787`, version previews (`<branch>.preview.luna-stellaria.com`) → the parallel API preview `https://<branch>.preview-api.luna-stellaria.com`, everything else → `https://api.luna-stellaria.com`. An explicit `PUBLIC_API_URL` var overrides all of this. Server-side callers pass the request hostname explicitly.
-- **Host redirect** — `+layout.server.ts` serves the canonical domain. `tools.luna-stellaria.com` redirects to `luna-stellaria.com` with `307`, and other unknown hostnames (e.g. `*.workers.dev`) with `308`, preserving path + query. Localhost and `*.luna-stellaria.com` are allowed through.
-- **SEO** — each page renders `<Seo title=... description=... path=... jsonLd=... />`; canonical/OG/Twitter tags generated from `SITE` in `src/lib/seo.ts`.
+- **Host redirect** - `+layout.server.ts` serves the canonical domain. `www.luna-stellaria.com` redirects to `luna-stellaria.com` with `308`, `tools.luna-stellaria.com` with `307`, and other unknown hostnames (e.g. `*.workers.dev`) with `308`, preserving path + query. Localhost and `*.luna-stellaria.com` are allowed through.
+- **SEO** - each page renders `<Seo title=... description=... path=... jsonLd=... />`; canonical/OG/Twitter tags generated from `SITE` in `src/lib/seo.ts`. `path` defaults to the current URL, and `noindex` pages emit no canonical.
 
 ## Adding a New Tool
 

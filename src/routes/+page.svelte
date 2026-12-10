@@ -47,7 +47,8 @@
 		<div class="space-y-2">
 			<h1 class="text-4xl font-bold tracking-tight">Luna Stellaria</h1>
 			<p class="text-muted-foreground">
-				Free, privacy-friendly browser tools for images, QR codes, puzzles, and text.
+				Free, privacy-friendly browser tools for images, QR codes, QRIS/EMV payloads, puzzles, and
+				text.
 			</p>
 		</div>
 

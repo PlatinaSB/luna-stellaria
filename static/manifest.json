@@ -1,7 +1,7 @@
 {
     "name": "Luna Stellaria",
     "short_name": "Luna",
-    "description": "Free browser tools to convert and compress images, generate QR codes, solve 24 card puzzles, and detect Indonesian AI text.",
+    "description": "Free browser tools to convert and compress images, generate QR codes, decode QRIS/EMV payloads, solve 24 card puzzles, and detect Indonesian AI text.",
     "lang": "en",
     "categories": ["utilities", "productivity", "photo"],
     "theme_color": "#a3004c",

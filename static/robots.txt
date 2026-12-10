@@ -1,11 +1,7 @@
-# allow crawling everything by default
+# Allow crawling everything. Private pages (login, register, account) are
+# excluded with a per-page "noindex" meta tag instead of a Disallow rule so
+# crawlers can actually see the noindex directive.
 User-agent: *
 Allow: /
-
-# private / account pages
-Disallow: /login
-Disallow: /register
-Disallow: /logout
-Disallow: /indobert-ai-text-classification
 
 Sitemap: https://luna-stellaria.com/sitemap.xml

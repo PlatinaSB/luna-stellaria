@@ -28,12 +28,12 @@ export const miscTools: Tool[] = [
 	},
 	{
 		title: 'QRIS Decoder',
-		href: '/QRIS-Decoder',
+		href: '/qris-decoder',
 		description: 'QRIS or EMV QR Code Decoder'
 	},
 	{
 		title: 'QRIS Encoder',
-		href: '/QRIS-Encoder',
+		href: '/qris-encoder',
 		description: 'QRIS or EMV QR Code Encoder'
 	}
 ];

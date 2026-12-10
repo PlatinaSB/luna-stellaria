@@ -12,18 +12,18 @@
 	import { apiBaseUrl } from '$lib/api.js';
 
 	const description =
-		'IndoBERT AI Text Classification adalah alat deteksi teks generatif AI berbahasa Indonesia';
+		'Detect Indonesian AI-generated text with IndoBERT. Paste a passage and get a free AI-text classification in your browser.';
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'WebApplication',
-		name: 'Convert Image',
+		name: 'IndoBERT AI Text Classification',
 		url: absoluteUrl('/indobert-ai-text-classification'),
-		applicationCategory: 'MultimediaApplication',
+		applicationCategory: 'UtilitiesApplication',
 		operatingSystem: 'Any',
 		browserRequirements: 'Requires JavaScript',
 		description,
-		isAccessibleForFree: false,
+		isAccessibleForFree: true,
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
 	};
 
@@ -100,7 +100,12 @@
 	}
 </script>
 
-<Seo title="Convert Image (JPEG, PNG, WebP)" {description} path="/convert" {jsonLd} />
+<Seo
+	title="IndoBERT AI Text Classification"
+	{description}
+	path="/indobert-ai-text-classification"
+	{jsonLd}
+/>
 
 <div class="flex min-h-screen items-center justify-center px-4">
 	<Card.Root class="w-full max-w-xl shadow-xl">

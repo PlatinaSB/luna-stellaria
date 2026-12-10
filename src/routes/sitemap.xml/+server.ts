@@ -4,15 +4,12 @@ import { absoluteUrl, publicTools } from '$lib/seo';
 export const prerender = true;
 
 export const GET: RequestHandler = async () => {
-	const lastmod = new Date().toISOString().split('T')[0];
-
 	const entries = [{ path: '/', priority: 1.0, changefreq: 'weekly' as const }, ...publicTools];
 
 	const urls = entries
 		.map(
 			(entry) => `	<url>
 		<loc>${absoluteUrl(entry.path)}</loc>
-		<lastmod>${lastmod}</lastmod>
 		<changefreq>${entry.changefreq}</changefreq>
 		<priority>${entry.priority.toFixed(1)}</priority>
 	</url>`
