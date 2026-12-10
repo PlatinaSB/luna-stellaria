@@ -97,16 +97,16 @@
 <Seo title="24 Card Game Solver" {description} path="/24cardgame" {jsonLd} />
 
 <div class="flex min-h-screen items-center justify-center px-4">
-	<Card class="relative w-full max-w-xl shadow-xl">
+	<Card class="w-full max-w-xl shadow-xl">
 		<CardHeader class="space-y-4">
 			<div class="flex items-center justify-between">
-				<CardTitle class="text-2xl"><h1 class="contents">Kartu Remi Game 24</h1></CardTitle>
+				<CardTitle class="text-2xl"><h1 class="contents">24 Card Game</h1></CardTitle>
 			</div>
 		</CardHeader>
 
 		<CardContent class="space-y-6">
 			<div class="min-h-7 text-center text-lg font-medium">
-				<span class="text-muted-foreground">Masukan Angka Kartu</span>
+				<span class="text-muted-foreground">Enter Card Values</span>
 			</div>
 			<div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
 				<Input type="number" min="1" max="10" bind:value={card1} placeholder="Card 1" />
@@ -116,7 +116,7 @@
 			</div>
 			<div class="min-h-7 text-center text-lg font-medium">
 				{#if result}
-					<span class="">Hasil<br /></span>
+					<span class="">Result<br /></span>
 
 					<span class="">{result}</span>
 				{/if}

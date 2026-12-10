@@ -27,7 +27,7 @@
 		await goto(resolve('/login'));
 	}
 
-	import { imageTools, cardTools, aiTools } from '$lib/menu-list/index.js';
+	import { toolGroups } from '$lib/menu-list/index.js';
 	import type { Pathname } from '$app/types';
 
 	type ListItemProps = HTMLAttributes<HTMLAnchorElement> & {
@@ -80,106 +80,87 @@
 	</li>
 {/snippet}
 
-<NavigationMenu.Root viewport={isMobile.current}>
-	<NavigationMenu.List class="flex-wrap">
-		<NavigationMenu.Item>
-			<NavigationMenu.Link>
-				{#snippet child()}
-					<a href={resolve('/')} class={navigationMenuTriggerStyle()}>Home</a>
-				{/snippet}
-			</NavigationMenu.Link>
-		</NavigationMenu.Item>
-		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>AI Tools</NavigationMenu.Trigger>
-			<NavigationMenu.Content>
-				<ul class="grid w-75 gap-4 p-2">
-					{#each aiTools as cardTool, i (i)}
-						{@render ListItem({
-							href: cardTool.href,
-							title: cardTool.title,
-							content: cardTool.description
-						})}
-					{/each}
-				</ul>
-			</NavigationMenu.Content>
-		</NavigationMenu.Item>
-
-		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>Image Tools</NavigationMenu.Trigger>
-			<NavigationMenu.Content>
-				<ul class="grid w-75 gap-2 p-2 sm:w-100 md:w-125 md:grid-cols-2 lg:w-150">
-					{#each imageTools as imageTool, i (i)}
-						{@render ListItem({
-							href: imageTool.href,
-							title: imageTool.title,
-							content: imageTool.description
-						})}
-					{/each}
-				</ul>
-			</NavigationMenu.Content>
-		</NavigationMenu.Item>
-
-		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>Playing Card</NavigationMenu.Trigger>
-			<NavigationMenu.Content>
-				<ul class="grid w-75 gap-4 p-2">
-					{#each cardTools as cardTool, i (i)}
-						{@render ListItem({
-							href: cardTool.href,
-							title: cardTool.title,
-							content: cardTool.description
-						})}
-					{/each}
-				</ul>
-			</NavigationMenu.Content>
-		</NavigationMenu.Item>
-		<NavigationMenu.Item>
-			<Button onclick={toggleMode} variant="outline" size="icon">
-				<SunIcon
-					class="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all! dark:scale-0 dark:-rotate-90"
-				/>
-				<MoonIcon
-					class="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all! dark:scale-100 dark:rotate-0"
-				/>
-				<span class="sr-only">Toggle theme</span>
-			</Button>
-		</NavigationMenu.Item>
-		{#if data.user}
-			{@const accountName = data.user.display_name}
+<header>
+	<NavigationMenu.Root viewport={isMobile.current}>
+		<NavigationMenu.List class="flex-wrap">
 			<NavigationMenu.Item>
 				<NavigationMenu.Link>
 					{#snippet child()}
-						<a href={resolve('/account')} class={navigationMenuTriggerStyle()}>
-							{accountName}
-						</a>
+						<a href={resolve('/')} class={navigationMenuTriggerStyle()}>Home</a>
 					{/snippet}
 				</NavigationMenu.Link>
 			</NavigationMenu.Item>
+			{#each toolGroups as group (group.title)}
+				<NavigationMenu.Item>
+					<NavigationMenu.Trigger>{group.title}</NavigationMenu.Trigger>
+					<NavigationMenu.Content>
+						<ul
+							class={cn(
+								'grid w-75 gap-2 p-2',
+								group.wide && 'sm:w-100 md:w-125 md:grid-cols-2 lg:w-150'
+							)}
+						>
+							{#each group.tools as tool (tool.title)}
+								{@render ListItem({
+									href: tool.href,
+									title: tool.title,
+									content: tool.description
+								})}
+							{/each}
+						</ul>
+					</NavigationMenu.Content>
+				</NavigationMenu.Item>
+			{/each}
 			<NavigationMenu.Item>
-				<form onsubmit={handleLogout}>
-					<Button type="submit" variant="outline">Logout</Button>
-				</form>
+				<Button onclick={toggleMode} variant="outline" size="icon">
+					<SunIcon
+						class="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all! dark:scale-0 dark:-rotate-90"
+					/>
+					<MoonIcon
+						class="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all! dark:scale-100 dark:rotate-0"
+					/>
+					<span class="sr-only">Toggle theme</span>
+				</Button>
 			</NavigationMenu.Item>
-		{:else}
-			<NavigationMenu.Item>
-				<NavigationMenu.Link>
-					{#snippet child()}
-						<a href={resolve('/login')} class={navigationMenuTriggerStyle()}> Login </a>
-					{/snippet}
-				</NavigationMenu.Link>
-			</NavigationMenu.Item>
-			<NavigationMenu.Item>
-				<NavigationMenu.Link>
-					{#snippet child()}
-						<a href={resolve('/register')} class={navigationMenuTriggerStyle()}> Register </a>
-					{/snippet}
-				</NavigationMenu.Link>
-			</NavigationMenu.Item>
-		{/if}
-	</NavigationMenu.List>
-</NavigationMenu.Root>
+			{#if data.user}
+				{@const accountName = data.user.display_name}
+				<NavigationMenu.Item>
+					<NavigationMenu.Link>
+						{#snippet child()}
+							<a href={resolve('/account')} class={navigationMenuTriggerStyle()}>
+								{accountName}
+							</a>
+						{/snippet}
+					</NavigationMenu.Link>
+				</NavigationMenu.Item>
+				<NavigationMenu.Item>
+					<form onsubmit={handleLogout}>
+						<Button type="submit" variant="outline">Logout</Button>
+					</form>
+				</NavigationMenu.Item>
+			{:else}
+				<NavigationMenu.Item>
+					<NavigationMenu.Link>
+						{#snippet child()}
+							<a href={resolve('/login')} class={navigationMenuTriggerStyle()}> Login </a>
+						{/snippet}
+					</NavigationMenu.Link>
+				</NavigationMenu.Item>
+				<NavigationMenu.Item>
+					<NavigationMenu.Link>
+						{#snippet child()}
+							<a href={resolve('/register')} class={navigationMenuTriggerStyle()}> Register </a>
+						{/snippet}
+					</NavigationMenu.Link>
+				</NavigationMenu.Item>
+			{/if}
+		</NavigationMenu.List>
+	</NavigationMenu.Root>
+</header>
 
-{@render children()}
+<main class="min-h-screen items-center justify-center px-4">
+	{@render children()}
+</main>
 
 <footer class="mt-12 border-t bg-muted/30">
 	<div

@@ -18,20 +18,21 @@ endpoint live in the companion API project, [`luna-stellaria-api`](../luna-stell
 
 ## Commands
 
-| Command           | Purpose                                                             |
-| ----------------- | ------------------------------------------------------------------- |
-| `npm run dev`     | Vite dev server                                                     |
-| `npm run build`   | `wrangler types --check` + `vite build`                             |
-| `npm run preview` | Preview the built Worker locally (`wrangler dev`)                   |
-| `npm run check`   | Generate types + `svelte-kit sync` + `svelte-check` (type checking) |
-| `npm run lint`    | `prettier --check .` + `eslint .`                                   |
-| `npm run format`  | `prettier --write .`                                                |
-| `npm run gen`     | Regenerate `worker-configuration.d.ts` (`wrangler types`)           |
-| `npm run deploy`  | gen + format + build + `wrangler deploy`                            |
+| Command           | Purpose                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `npm run dev`     | Vite dev server                                               |
+| `npm run build`   | `wrangler types --check` + `vite build`                       |
+| `npm run preview` | Preview the built Worker locally (`wrangler dev`)             |
+| `npm run check`   | `wrangler types --check` + `svelte-kit sync` + `svelte-check` |
+| `npm run lint`    | `prettier --check .` + `eslint .`                             |
+| `npm run format`  | `prettier --write .`                                          |
+| `npm run gen`     | Regenerate `worker-configuration.d.ts` (`wrangler types`)     |
+| `npm run deploy`  | gen + format + build + `wrangler deploy`                      |
 
 - Run `npm run check` and `npm run lint` before finishing a change; run `npm run format` after editing any file Prettier touches (`.prettierignore` excludes `package-lock.json` and `/static/` only).
 - Never hand-edit `worker-configuration.d.ts` or anything in `.svelte-kit/` — both are generated. If a Cloudflare binding type is missing, run `npm run gen`.
 - `npm run check` runs `wrangler types --check` first — if `wrangler.jsonc` is malformed, it fails before `svelte-check` runs, so fix `wrangler.jsonc` first.
+- `worker-configuration.d.ts` embeds the built Worker entry (`GlobalProps.mainModule`) while `.svelte-kit/cloudflare/_worker.js` exists. That reference makes `svelte-check` type-check the built worker JS, so after a production build either run `npm run gen` (types stay fresh) or delete `.svelte-kit/cloudflare` / `.svelte-kit/output` before type checking. Do not silence the `wrangler types --check` warning — regenerate instead.
 
 ## Code style
 
@@ -55,15 +56,18 @@ endpoint live in the companion API project, [`luna-stellaria-api`](../luna-stell
   otherwise `https://api.luna-stellaria.com`; an explicit `PUBLIC_API_URL` var overrides all of it.
   Server-side callers pass `url.hostname` explicitly.
 - `src/lib/seo.ts` — `SITE` metadata, `publicTools` list (sitemap/listing), `absoluteUrl()`.
+- `src/lib/emvcoqris/` — QRIS/EMV TLV encoder/decoder (`qris_encode`/`qris_decode`), CRC-16/CCITT-FALSE and nested field handling.
 - `src/lib/components/seo.svelte` — drop-in `<Seo />` component; usual props:
   - `title` (required, appended with ` | Luna Stellaria` unless `suffix={false}`)
-  - `description` (defaults to `SITE.defaultDescription`), `path` (canonical path), `image`, `type`, `noindex`
+  - `description` (defaults to `SITE.defaultDescription`), `path` (canonical path; defaults to the current route), `image`, `imageAlt`, `type`, `noindex`
+  - `noindex` switches to `noindex, nofollow` and omits the canonical link
   - `jsonLd?: Record<string, unknown> | Record<string, unknown>[]` — emitted as `application/ld+json`
 - `src/routes/sitemap.xml/+server.ts` — prerendered sitemap built from `publicTools` plus the home page; a tool is included automatically once registered there.
-- `src/lib/menu-list/index.ts` — navigation groups (`imageTools`, `cardTools`, `aiTools`), used by the header/nav in `src/routes/+layout.svelte`.
+- `static/robots.txt` — allows crawling (noindex pages rely on their meta tag) and points at the sitemap.
+- `src/lib/menu-list/index.ts` — `toolGroups` (`AI Tools`, `Image Tools`, `Miscellaneous Tools`), shared by the header nav in `src/routes/+layout.svelte` and the home page.
 - `src/routes/+layout.server.ts` — enforces the host redirect (canonical `luna-stellaria.com`;
-  `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`, preserving path + query;
-  localhost and `*.luna-stellaria.com` are allowed through) and forwards the `jwt` cookie to the API's
+  `www.luna-stellaria.com` gets `308`, `tools.luna-stellaria.com` gets `307`, other unknown hosts get `308`,
+  preserving path + query; localhost and `*.luna-stellaria.com` preview hosts are allowed through) and forwards the `jwt` cookie to the API's
   `GET /auth/me` to expose `user` to the layout. Route anything that might run on a non-canonical host
   through this file — don't bypass it.
 - `src/service-worker/index.ts` — PWA precache service worker.
@@ -90,9 +94,9 @@ There is no server-side auth code here — it all lives in the API. From the fro
 
 ## Adding a new tool
 
-1. Create `src/routes/<slug>/+page.svelte` with the UI and a `<Seo>` component.
-2. Register it in `src/lib/menu-list/index.ts` (appropriate group).
-3. Add it to `publicTools` in `src/lib/seo.ts` (this feeds the sitemap and public listing).
+1. Create `src/routes/<slug>/+page.svelte` with the UI and a `<Seo>` component. Use a lowercase slug; routes are case-sensitive and the canonical comes from the path.
+2. Register it in the matching `toolGroups` entry in `src/lib/menu-list/index.ts` (shared by the header and home page).
+3. Add it to `publicTools` in `src/lib/seo.ts` (this feeds the sitemap and public listing). Set `noindex` instead if the page should not be indexed.
 4. Call the API via `apiBaseUrl()` if the tool needs secrets, the database, or auth.
 
 ## Environment & deployment
@@ -121,7 +125,7 @@ There is no server-side auth code here — it all lives in the API. From the fro
 ## Keep in mind
 
 - **Canonical host matters**: every request outside `luna-stellaria.com` (except allowed dev/api hosts) gets a redirect. Never hardcode `workers.dev` or preview URLs in shipped code; absolute URLs must go through `absoluteUrl()` / `SITE.url`.
-- **SEO parity**: a tool page missing `<Seo>` or `publicTools` registration is invisible to the sitemap and canonical layout.
+- **SEO parity**: a tool page missing `<Seo>` or `publicTools` registration is invisible to the sitemap and public listings. Canonical/OG/Twitter tags derive from `SITE` + the route, so keep slugs lowercase and use `noindex` for private pages.
 - **Generated files**: `worker-configuration.d.ts`, `.svelte-kit/`, and `build/` outputs are disposable — regenerate, don't hand-edit.
 - **temp.sql** at the repo root is scratch SQL — don't include it in commits.
 - **Don't move backend logic here**: if a change needs D1, JWT, bcrypt, or the Hugging Face key, it belongs in `luna-stellaria-api`, not in this repo.

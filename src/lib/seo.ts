@@ -7,7 +7,7 @@ export const SITE = {
 	locale: 'en_US',
 	defaultImage: '/demo.png',
 	defaultDescription:
-		'Free browser-based tools for converting and compressing images, generating QR codes, solving 24 card puzzles, and detecting Indonesian AI text. No uploads, no install, no sign-up.'
+		'Free browser-based tools for converting and compressing images, generating QR codes, decoding QRIS/EMV payloads, solving 24 card puzzles, and detecting Indonesian AI text. No install, no sign-up.'
 } as const;
 
 export type PublicTool = {
@@ -42,9 +42,32 @@ export const publicTools: PublicTool[] = [
 		changefreq: 'weekly'
 	},
 	{
+		path: '/qris-encoder',
+		title: 'QRIS Encoder',
+		description: 'Build QRIS and EMV QR payloads from TLV fields with automatic CRC-16 checksums.',
+		priority: 0.8,
+		changefreq: 'monthly'
+	},
+	{
+		path: '/qris-decoder',
+		title: 'QRIS Decoder',
+		description:
+			'Decode QRIS and EMV QR payloads and inspect every TLV field directly in your browser.',
+		priority: 0.8,
+		changefreq: 'monthly'
+	},
+	{
 		path: '/24cardgame',
 		title: '24 Card Game',
 		description: 'Find a solution to any 24 card game puzzle from four numbers instantly.',
+		priority: 0.7,
+		changefreq: 'monthly'
+	},
+	{
+		path: '/indobert-ai-text-classification',
+		title: 'IndoBERT AI Text Classification',
+		description:
+			'Detect Indonesian AI-generated text with IndoBERT and get a free AI-text classification.',
 		priority: 0.7,
 		changefreq: 'monthly'
 	},

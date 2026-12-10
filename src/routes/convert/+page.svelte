@@ -2,6 +2,7 @@
 	import * as Card from '$lib/components/ui/card/index.js';
 	import * as Empty from '$lib/components/ui/empty/index.js';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { Label } from '$lib/components/ui/label/index.js';
 	import { File as FileIcon, X as Xicon } from 'lucide-svelte';
 	import Compressor from 'compressorjs';
 	import { Input } from '$lib/components/ui/input/index.js';
@@ -259,11 +260,11 @@
 							<NativeSelect.Option value="webp">WEBP</NativeSelect.Option>
 						</NativeSelect.Root>
 
-						<label class="flex items-center gap-2">
+						<Label class="flex items-center gap-2">
 							<input type="checkbox" bind:checked={useCompression} disabled={isCompressing} />
 
 							<span>Compression</span>
-						</label>
+						</Label>
 
 						{#if useCompression}
 							<input
