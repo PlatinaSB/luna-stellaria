@@ -42,7 +42,7 @@
 
 <Seo title={SITE.name} description={SITE.defaultDescription} path="/" suffix={false} {jsonLd} />
 
-<main class="flex min-h-screen items-center justify-center px-4">
+<div class="flex min-h-screen items-center justify-center px-4">
 	<div class="w-full max-w-2xl space-y-6 text-center">
 		<div class="space-y-2">
 			<h1 class="text-4xl font-bold tracking-tight">Luna Stellaria</h1>
@@ -104,4 +104,4 @@
 			</Card.Content>
 		</Card.Root>
 	</div>
-</main>
+</div>

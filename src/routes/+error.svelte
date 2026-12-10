@@ -13,8 +13,6 @@
 	noindex
 />
 
-<main class="flex min-h-screen flex-col items-center justify-center gap-2 px-4 text-center">
-	<h1 class="text-6xl font-bold tracking-tight">{page.status}</h1>
-	<p class="text-lg text-muted-foreground">{title}</p>
-	<a href={resolve('/')} class="mt-4 text-sm underline underline-offset-4">Back to home</a>
-</main>
+<h1 class="text-6xl font-bold tracking-tight">{page.status}</h1>
+<p class="text-lg text-muted-foreground">{title}</p>
+<a href={resolve('/')} class="mt-4 text-sm underline underline-offset-4">Back to home</a>

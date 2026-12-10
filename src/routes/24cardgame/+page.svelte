@@ -97,7 +97,7 @@
 <Seo title="24 Card Game Solver" {description} path="/24cardgame" {jsonLd} />
 
 <div class="flex min-h-screen items-center justify-center px-4">
-	<Card class="relative w-full max-w-xl shadow-xl">
+	<Card class="w-full max-w-xl shadow-xl">
 		<CardHeader class="space-y-4">
 			<div class="flex items-center justify-between">
 				<CardTitle class="text-2xl"><h1 class="contents">Kartu Remi Game 24</h1></CardTitle>
